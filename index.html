@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>📚 Library Management System</h1>
+    <p>Manage books, issue &amp; return, fines and reports</p>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="manage">1. Manage Books</button>
+    <button class="tab" data-tab="search">2. Display &amp; Search</button>
+    <button class="tab" data-tab="circulation">3. Issue &amp; Return</button>
+    <button class="tab" data-tab="reports">4. Fines &amp; Reports</button>
+  </nav>
+
+  <main>
+    <!-- MODULE 1 -->
+    <section id="manage" class="panel active">
+      <h2>Add / Update Book</h2>
+      <form id="bookForm" class="form-grid">
+        <input type="hidden" id="bookId">
+        <label>Title *<input type="text" id="title" required></label>
+        <label>Author *<input type="text" id="author" required></label>
+        <label>ISBN *<input type="text" id="isbn" required></label>
+        <label>Category
+          <select id="category">
+            <option>Fiction</option><option>Non-Fiction</option><option>Science</option>
+            <option>Technology</option><option>History</option><option>Biography</option><option>Other</option>
+          </select>
+        </label>
+        <label>Total Copies *<input type="number" id="copies" min="1" value="1" required></label>
+        <div class="form-actions">
+          <button type="submit" class="btn primary" id="saveBtn">Add Book</button>
+          <button type="button" class="btn" id="cancelEdit" hidden>Cancel Edit</button>
+        </div>
+      </form>
+
+      <h2>All Books</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Title</th><th>Author</th><th>ISBN</th><th>Category</th><th>Total</th><th>Available</th><th>Actions</th></tr></thead>
+          <tbody id="manageBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MODULE 2 -->
+    <section id="search" class="panel">
+      <h2>Search Books</h2>
+      <div class="filters">
+        <input type="text" id="searchInput" placeholder="Search by title, author, ISBN or ID...">
+        <select id="searchField">
+          <option value="all">All fields</option><option value="title">Title</option>
+          <option value="author">Author</option><option value="isbn">ISBN</option>
+        </select>
+        <select id="filterCategory"><option value="">All categories</option></select>
+        <select id="filterAvail">
+          <option value="">Any availability</option>
+          <option value="available">Available</option>
+          <option value="out">Not available</option>
+        </select>
+      </div>
+      <p id="resultCount" class="muted"></p>
+      <div id="bookCards" class="cards"></div>
+    </section>
+
+    <!-- MODULE 3 -->
+    <section id="circulation" class="panel">
+      <h2>Issue a Book</h2>
+      <form id="issueForm" class="form-grid">
+        <label>Book *<select id="issueBook" required></select></label>
+        <label>Member Name *<input type="text" id="memberName" required></label>
+        <label>Member ID *<input type="text" id="memberId" required></label>
+        <label>Issue Date *<input type="date" id="issueDate" required></label>
+        <div class="form-actions"><button type="submit" class="btn primary">Issue Book</button></div>
+      </form>
+      <p class="muted">Loan period: <strong id="loanInfo"></strong> days.</p>
+
+      <h2>Return a Book</h2>
+      <label class="inline">Return date:
+        <input type="date" id="returnDate">
+      </label>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Issue #</th><th>Book</th><th>Member</th><th>Issued</th><th>Due</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="activeBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MODULE 4 -->
+    <section id="reports" class="panel">
+      <h2>Fine Settings</h2>
+      <form id="settingsForm" class="form-grid">
+        <label>Loan period (days)<input type="number" id="loanDays" min="1" required></label>
+        <label>Fine per late day (₹)<input type="number" id="finePerDay" min="0" step="0.5" required></label>
+        <div class="form-actions"><button type="submit" class="btn primary">Save Settings</button></div>
+      </form>
+
+      <h2>Summary Report</h2>
+      <div class="stats" id="stats"></div>
+
+      <h2>Overdue Books (fine accruing today)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Book</th><th>Member</th><th>Due</th><th>Days Late</th><th>Fine (₹)</th></tr></thead>
+          <tbody id="overdueBody"></tbody>
+        </table>
+      </div>
+
+      <h2>Transaction History</h2>
+      <div class="report-actions">
+        <button class="btn" id="exportCsv">Export CSV</button>
+        <button class="btn" id="printReport">Print Report</button>
+        <button class="btn danger" id="resetData">Reset All Data</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Book</th><th>Member</th><th>Issued</th><th>Due</th><th>Returned</th><th>Fine (₹)</th></tr></thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>

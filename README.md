@@ -22,7 +22,7 @@ A browser-based Library Management System built with **HTML, CSS and JavaScript*
 |---|---|---|---|---|
 | 1 | Devesh Saini | Module 1: Add, update and delete books | "Manage Books" tab: form and table | `bookForm` submit, `editBook`, `deleteBook`, `renderManage` |
 | 2 | Dhanraj Mehra | Module 2: Display and search books | "Display & Search" tab: search box, filters, book cards | `renderSearch`, `renderCategoryFilter`, filter listeners |
-| 3 | Mahendra Saini | Module 3: Issue and return books | "Issue & Return" tab: issue form, return table | `issueForm` submit, `returnBook`, `renderActive`, `renderIssueSelect` |
+| 3 | Mahendra kumar Saini | Module 3: Issue and return books | "Issue & Return" tab: issue form, return table | `issueForm` submit, `returnBook`, `renderActive`, `renderIssueSelect` |
 | 4 | Gaurav Kumawat | Module 4: Calculate late fines and generate reports | "Fines & Reports" tab: fine settings, stats, overdue list, history | `calcFine`, `settingsForm` submit, `renderReports`, CSV export, print |
 
 ### Shared by everyone
